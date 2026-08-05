@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>IMPORTA - Virtual Account</title>
+<script>
+  if (localStorage.getItem('importa_logged_in') !== 'true') {
+    window.location.href = 'index.html';
+  }
+</script>
+
+<link href="css/vendor/bootstrap.min.css" rel="stylesheet">
+<link href="css/vendor/bootstrap-icons.css" rel="stylesheet">
+<link href="css/style.css" rel="stylesheet">
+</head>
+<body>
+
+<div class="phone-frame">
+  <div class="phone-scroll">
+
+    <!-- ===== Header ===== -->
+    <header class="page-header">
+      <div class="d-flex align-items-center gap-2">
+        <a href="profile.html" class="detail-back-icon"><i class="bi bi-arrow-left"></i></a>
+        <span class="page-title">Virtual Account</span>
+      </div>
+      <span></span>
+    </header>
+
+    <div class="px-3 pt-3 pb-4">
+
+      <p class="va-intro">Gunakan salah satu Virtual Account di bawah ini untuk membayar tagihan Anda. Pembayaran akan terverifikasi otomatis dalam 1x24 jam.</p>
+
+      <div class="va-card">
+        <div class="d-flex justify-content-between align-items-center">
+          <div class="va-bank-name">Bank BCA</div>
+          <span class="va-badge">Virtual Account</span>
+        </div>
+        <div class="va-number-row">
+          <span class="va-number">8808 1234 5678 901</span>
+          <button type="button" class="va-copy-btn" data-copy="880812345678901"><i class="bi bi-copy"></i> Salin</button>
+        </div>
+        <div class="tiny text-muted mt-2">Atas Nama: PT Importa Multi Sejahtera</div>
+      </div>
+
+      <div class="va-card">
+        <div class="d-flex justify-content-between align-items-center">
+          <div class="va-bank-name">Bank Mandiri</div>
+          <span class="va-badge">Virtual Account</span>
+        </div>
+        <div class="va-number-row">
+          <span class="va-number">8960 1234 5678 901</span>
+          <button type="button" class="va-copy-btn" data-copy="896012345678901"><i class="bi bi-copy"></i> Salin</button>
+        </div>
+        <div class="tiny text-muted mt-2">Atas Nama: PT Importa Multi Sejahtera</div>
+      </div>
+
+      <div class="va-card">
+        <div class="d-flex justify-content-between align-items-center">
+          <div class="va-bank-name">Bank BNI</div>
+          <span class="va-badge">Virtual Account</span>
+        </div>
+        <div class="va-number-row">
+          <span class="va-number">8828 1234 5678 901</span>
+          <button type="button" class="va-copy-btn" data-copy="882812345678901"><i class="bi bi-copy"></i> Salin</button>
+        </div>
+        <div class="tiny text-muted mt-2">Atas Nama: PT Importa Multi Sejahtera</div>
+      </div>
+
+      <div class="va-card">
+        <div class="d-flex justify-content-between align-items-center">
+          <div class="va-bank-name">Bank BRI</div>
+          <span class="va-badge">Virtual Account</span>
+        </div>
+        <div class="va-number-row">
+          <span class="va-number">8890 1234 5678 901</span>
+          <button type="button" class="va-copy-btn" data-copy="889012345678901"><i class="bi bi-copy"></i> Salin</button>
+        </div>
+        <div class="tiny text-muted mt-2">Atas Nama: PT Importa Multi Sejahtera</div>
+      </div>
+
+      <h6 class="fw-bold mt-4 mb-2">Cara Pembayaran</h6>
+      <ol class="va-steps">
+        <li>Pilih menu <strong>Transfer &gt; Virtual Account</strong> di ATM/mobile banking Anda.</li>
+        <li>Masukkan salah satu nomor Virtual Account di atas.</li>
+        <li>Periksa kembali nominal sesuai tagihan yang ingin dibayar.</li>
+        <li>Selesaikan pembayaran hingga muncul notifikasi berhasil.</li>
+        <li>Status tagihan akan otomatis diperbarui dalam 1x24 jam.</li>
+      </ol>
+
+    </div>
+
+  </div><!-- /.phone-scroll -->
+</div>
+
+<script src="js/vendor/bootstrap.bundle.min.js"></script>
+<script src="js/api-client.js?v=20260804-session-fix"></script>
+<script src="js/virtual-account.js?v=20260731-2118"></script>
+</body>
+</html>

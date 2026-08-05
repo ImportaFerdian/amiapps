@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>IMPORTA - Keranjang Belanja</title>
+<script>
+  if (localStorage.getItem('importa_logged_in') !== 'true') {
+    window.location.href = 'index.html';
+  }
+</script>
+
+<link href="css/vendor/bootstrap.min.css" rel="stylesheet">
+<link href="css/vendor/bootstrap-icons.css" rel="stylesheet">
+<link href="css/style.css" rel="stylesheet">
+</head>
+<body>
+
+<div class="phone-frame">
+  <div class="phone-scroll">
+
+    <!-- ===== Header ===== -->
+    <header class="cart-header">
+      <a href="home.html" class="detail-back-icon"><i class="bi bi-arrow-left"></i></a>
+      <span class="cart-header-title">Keranjang Belanja</span>
+      <!-- <a href="#" class="cart-qr-link">Tampilkan QR</a> -->
+    </header>
+
+    <!-- ===== Select all ===== -->
+    <div class="cart-select-all">
+      <label class="cart-check-label">
+        <input type="checkbox" class="cart-check" id="selectAllCheckbox" checked>
+        <span>Pilih Semua</span>
+      </label>
+      <a href="#" class="cart-remove-link" id="removeSelectedLink">Hapus</a>
+    </div>
+
+    <!-- ===== Items (rendered dynamically by js/cart-page.js from the real cart state) ===== -->
+    <div id="cartItemsList"></div>
+    <div id="cartEmpty" class="text-center text-muted small py-5 d-none">
+      Keranjang belanja Anda masih kosong.<br>
+      <a href="katalog.html" class="link-navy fw-semibold text-decoration-none">Mulai belanja</a>
+    </div>
+
+  </div><!-- /.phone-scroll -->
+
+  <!-- ===== Bottom action bar ===== -->
+  <div class="cart-bottom-bar">
+    <button type="button" class="btn btn-navy w-100 py-2 fw-semibold" id="confirmOrderBtn">Konfirmasi Pesanan</button>
+  </div>
+
+  <!-- ===== Order confirmation bottom sheet ===== -->
+  <div class="cart-toast-overlay" id="orderConfirmOverlay"></div>
+  <div class="cart-toast-sheet" id="orderConfirmSheet">
+    <div class="cart-toast-handle" id="orderConfirmHandle">
+      <span></span><span></span><span></span>
+    </div>
+    <div class="cart-toast-accent">
+      <h6 class="cart-toast-title">Pesanan Berhasil Dikonfirmasi</h6>
+      <div class="cart-toast-card">
+        <div class="cart-toast-product" id="orderConfirmProductText">Produk siap diproses ke tahap pengiriman</div>
+      </div>
+    </div>
+    <button type="button" class="btn btn-navy w-100 py-2 fw-semibold cart-toast-btn" id="orderConfirmViewBtn">Lihat Status Pesanan</button>
+  </div>
+</div>
+
+<script src="js/vendor/bootstrap.bundle.min.js"></script>
+<script src="js/api-client.js?v=20260804-session-fix"></script>
+<script src="js/cart.js?v=20260731-2118"></script>
+<script src="js/cart-page.js?v=20260731-2118"></script>
+</body>
+</html>

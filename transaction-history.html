@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>IMPORTA - Riwayat Transaksi</title>
+<script>
+  if (localStorage.getItem('importa_logged_in') !== 'true') {
+    window.location.href = 'index.html';
+  }
+</script>
+
+<link href="css/vendor/bootstrap.min.css" rel="stylesheet">
+<link href="css/vendor/bootstrap-icons.css" rel="stylesheet">
+<link href="css/style.css" rel="stylesheet">
+</head>
+<body>
+
+<div class="phone-frame">
+  <div class="phone-scroll">
+
+    <!-- ===== Header ===== -->
+    <header class="page-header">
+      <div class="d-flex align-items-center gap-2">
+        <a href="home.html" class="detail-back-icon"><i class="bi bi-arrow-left"></i></a>
+        <span class="page-title">Riwayat Transaksi</span>
+      </div>
+      <span></span>
+    </header>
+
+    <!-- ===== Filter tabs ===== -->
+    <div class="tagihan-tabs px-3 pt-3">
+      <div class="tagihan-tab-group">
+        <button type="button" class="tagihan-tab active" data-trx-filter="all">Semua</button>
+        <button type="button" class="tagihan-tab" data-trx-filter="debit">Pembelian</button>
+        <button type="button" class="tagihan-tab" data-trx-filter="credit">Pembayaran</button>
+      </div>
+    </div>
+
+    <div class="px-3 pb-4">
+
+      <div class="trx-item" data-trx-type="debit">
+        <div class="trx-icon"><i class="bi bi-cart-check"></i></div>
+        <div class="trx-body">
+          <div class="trx-title">Pembelian - IMP SC-C18 BT</div>
+          <div class="tiny text-muted">28 Nov 2025 &middot; 14:32</div>
+        </div>
+        <div class="trx-amount trx-amount-debit">-Rp5.188.800</div>
+      </div>
+
+      <div class="trx-item" data-trx-type="debit">
+        <div class="trx-icon"><i class="bi bi-cart-check"></i></div>
+        <div class="trx-body">
+          <div class="trx-title">Pembelian - Kursi Kerja Ergonomis</div>
+          <div class="tiny text-muted">28 Nov 2025 &middot; 09:05</div>
+        </div>
+        <div class="trx-amount trx-amount-debit">-Rp1.876.800</div>
+      </div>
+
+      <div class="trx-item" data-trx-type="credit">
+        <div class="trx-icon trx-icon-credit"><i class="bi bi-arrow-down-circle"></i></div>
+        <div class="trx-body">
+          <div class="trx-title">Pembayaran Tagihan Invoice PSI101-202605-0371</div>
+          <div class="tiny text-muted">6 Jul 2026 &middot; 09:10</div>
+        </div>
+        <div class="trx-amount trx-amount-credit">+Rp7.760.550</div>
+      </div>
+
+      <div class="trx-item" data-trx-type="debit">
+        <div class="trx-icon"><i class="bi bi-cart-check"></i></div>
+        <div class="trx-body">
+          <div class="trx-title">Pembelian - Storage Box 2 Susun</div>
+          <div class="tiny text-muted">15 Mei 2026 &middot; 16:40</div>
+        </div>
+        <div class="trx-amount trx-amount-debit">-Rp189.000</div>
+      </div>
+
+      <div class="trx-item" data-trx-type="credit">
+        <div class="trx-icon trx-icon-credit"><i class="bi bi-arrow-down-circle"></i></div>
+        <div class="trx-body">
+          <div class="trx-title">Pembayaran Tagihan Invoice PSI101-202605-0370</div>
+          <div class="tiny text-muted">6 Jul 2026 &middot; 09:10</div>
+        </div>
+        <div class="trx-amount trx-amount-credit">+Rp1.265.000</div>
+      </div>
+
+      <div class="trx-item" data-trx-type="debit">
+        <div class="trx-icon"><i class="bi bi-cart-check"></i></div>
+        <div class="trx-body">
+          <div class="trx-title">Pembelian - Rak Sepatu Susun Tulang</div>
+          <div class="tiny text-muted">12 Mei 2026 &middot; 11:22</div>
+        </div>
+        <div class="trx-amount trx-amount-debit">-Rp60.700</div>
+      </div>
+
+      <div class="trx-item" data-trx-type="credit">
+        <div class="trx-icon trx-icon-credit"><i class="bi bi-arrow-down-circle"></i></div>
+        <div class="trx-body">
+          <div class="trx-title">Pembayaran Tagihan Invoice PSI101-202605-0260</div>
+          <div class="tiny text-muted">6 Jul 2026 &middot; 09:10</div>
+        </div>
+        <div class="trx-amount trx-amount-credit">+Rp1.692.000</div>
+      </div>
+
+      <div id="trxEmpty" class="text-center text-muted small py-4 d-none">Tidak ada transaksi pada kategori ini.</div>
+
+    </div>
+
+  </div><!-- /.phone-scroll -->
+</div>
+
+<script src="js/vendor/bootstrap.bundle.min.js"></script>
+<script src="js/api-client.js?v=20260804-session-fix"></script>
+<script src="js/transaction-history.js?v=20260801-api-refresh"></script>
+</body>
+</html>

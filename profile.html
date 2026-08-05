@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>IMPORTA - Akun Saya</title>
+<script>
+  if (localStorage.getItem('importa_logged_in') !== 'true') {
+    window.location.href = 'index.html';
+  }
+</script>
+
+<link href="css/vendor/bootstrap.min.css" rel="stylesheet">
+<link href="css/vendor/bootstrap-icons.css" rel="stylesheet">
+<link href="css/style.css" rel="stylesheet">
+</head>
+<body>
+
+<div class="phone-frame">
+  <div class="phone-scroll" id="profileScroll">
+
+    <!-- ===== Header ===== -->
+    <header class="page-header">
+      <span class="page-title">Akun Saya</span>
+      <!-- <i class="bi bi-gear icon-btn"></i> -->
+    </header>
+
+    <div class="px-2 pt-3">
+
+      <!-- ===== Profile card ===== -->
+      <div class="profile-card">
+        <div class="avatar-circle" id="avatarInitial">U</div>
+        <div class="flex-grow-1">
+          <div class="profile-name" id="profileName">Pengguna IMPORTA</div>
+          <div class="profile-email" id="profileEmail">user@email.com</div>
+          <a href="#" class="profile-edit-link"><i class="bi bi-pencil-fill"></i> Lihat &amp; Edit Profil</a>
+        </div>
+      </div>
+
+      <!-- ===== Order status quick access ===== -->
+      <div class="menu-group-title mt-3">Pesanan Saya</div>
+      <div class="order-status-row">
+        <a href="order-list.html" class="order-status-item">
+          <i class="bi bi-hourglass-split"></i>
+          <span class="badge-count">1</span>
+          <div class="label">Menunggu Konfirmasi</div>
+        </a>
+        <a href="order-list.html" class="order-status-item">
+          <i class="bi bi-clipboard-check"></i>
+          <span class="badge-count">2</span>
+          <div class="label">Menunggu Approval</div>
+        </a>
+        <a href="order-list.html" class="order-status-item">
+          <i class="bi bi-x-circle"></i>
+          <div class="label">Ditolak</div>
+        </a>
+        <a href="order-list.html" class="order-status-item">
+          <i class="bi bi-check-circle"></i>
+          <div class="label">Disetujui</div>
+        </a>
+        <a href="order-list.html" class="order-status-item">
+          <i class="bi bi-receipt-cutoff"></i>
+          <div class="label">Semua Pesanan</div>
+        </a>
+      </div>
+
+      <!-- ===== Akun menu ===== -->
+      <div class="menu-group-title">Akun</div>
+      <div class="menu-card">
+        <a href="addresses.html" class="menu-item">
+          <i class="bi bi-geo-alt menu-icon"></i>
+          <span class="menu-label">Alamat Saya</span>
+          <i class="bi bi-chevron-right"></i>
+        </a>
+        <a href="vouchers.html" class="menu-item">
+          <i class="bi bi-ticket-perforated menu-icon"></i>
+          <span class="menu-label">Voucher Saya</span>
+          <i class="bi bi-chevron-right"></i>
+        </a>
+        <a href="wishlist.html" class="menu-item">
+          <i class="bi bi-heart menu-icon"></i>
+          <span class="menu-label">Wishlist Saya</span>
+          <i class="bi bi-chevron-right"></i>
+        </a>
+        <a href="virtual-account.html" class="menu-item">
+          <i class="bi bi-credit-card menu-icon"></i>
+          <span class="menu-label">Virtual account</span>
+          <i class="bi bi-chevron-right"></i>
+        </a>
+      </div>
+
+      <!-- ===== Lainnya menu ===== -->
+      <div class="menu-group-title">Lainnya</div>
+      <div class="menu-card">
+        <a href="notifications.html" class="menu-item">
+          <i class="bi bi-bell menu-icon"></i>
+          <span class="menu-label">Notifikasi</span>
+          <i class="bi bi-chevron-right"></i>
+        </a>
+        <a href="account-settings.html" class="menu-item">
+          <i class="bi bi-gear menu-icon"></i>
+          <span class="menu-label">Pengaturan Akun</span>
+          <i class="bi bi-chevron-right"></i>
+        </a>
+        <a href="help-center.html" class="menu-item">
+          <i class="bi bi-question-circle menu-icon"></i>
+          <span class="menu-label">Pusat Bantuan</span>
+          <i class="bi bi-chevron-right"></i>
+        </a>
+        <a href="about.html" class="menu-item">
+          <i class="bi bi-info-circle menu-icon"></i>
+          <span class="menu-label">Tentang IMPORTA</span>
+          <i class="bi bi-chevron-right"></i>
+        </a>
+        <a href="terms.html" class="menu-item">
+          <i class="bi bi-shield-check menu-icon"></i>
+          <span class="menu-label">Syarat &amp; Ketentuan</span>
+          <i class="bi bi-chevron-right"></i>
+        </a>
+        <a href="privacy-policy.html" class="menu-item">
+          <i class="bi bi-lock menu-icon"></i>
+          <span class="menu-label">Kebijakan Privasi</span>
+          <i class="bi bi-chevron-right"></i>
+        </a>
+      </div>
+
+      <!-- ===== Logout ===== -->
+      <button type="button" class="btn btn-logout w-100 mt-3 py-2" id="logoutBtn">
+        <i class="bi bi-box-arrow-right"></i> Keluar
+      </button>
+
+      <div class="app-version pb-4">IMPORTA App v1.0.0 (Prototype)</div>
+
+    </div>
+  </div><!-- /.phone-scroll -->
+
+  <!-- ===== Bottom Nav ===== -->
+  <nav class="bottom-nav d-flex">
+    <a href="home.html" class="nav-item-btn">
+      <i class="bi bi-house"></i>
+      <div class="tiny">BERANDA</div>
+    </a>
+    <a href="order-list.html" class="nav-item-btn">
+      <i class="bi bi-truck"></i>
+      <div class="tiny">PESANAN</div>
+    </a>
+    <a href="tagihan.html" class="nav-item-btn">
+      <i class="bi bi-credit-card"></i>
+      <div class="tiny">PEMBAYARAN</div>
+    </a>
+    <a href="profile.html" class="nav-item-btn active">
+      <i class="bi bi-person"></i>
+      <div class="tiny">PROFIL</div>
+    </a>
+  </nav>
+</div>
+
+<script src="js/vendor/bootstrap.bundle.min.js"></script>
+<script src="js/api-client.js?v=20260804-session-fix"></script>
+<script src="js/script.js?v=20260731-2118"></script>
+<script src="js/profile.js?v=20260731-2118"></script>
+</body>
+</html>

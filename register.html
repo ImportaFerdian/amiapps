@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>IMPORTA - Daftar</title>
+
+<link href="css/vendor/bootstrap.min.css" rel="stylesheet">
+<link href="css/vendor/bootstrap-icons.css" rel="stylesheet">
+<link href="css/style.css" rel="stylesheet">
+</head>
+<body>
+
+<div class="phone-frame">
+  <div class="phone-scroll auth-scroll">
+    <div class="auth-wrap">
+
+      <div class="auth-logo">
+        <img src="images/importa-group.png" alt="Importa Group" class="auth-brand-logo">
+        <div class="tiny text-muted mt-2">Furnitur besi nomor 1 di Indonesia</div>
+      </div>
+
+      <!-- ===== Register type tabs ===== -->
+      <div class="register-tabs">
+        <div class="tagihan-tab-group">
+          <button type="button" class="tagihan-tab active" data-register-tab="personal">Buat Akun Baru</button>
+          <button type="button" class="tagihan-tab" data-register-tab="outlet">Daftar Outlet Baru</button>
+        </div>
+      </div>
+
+      <!-- ===== Panel: Buat Akun Baru ===== -->
+      <div id="panelPersonal">
+        <div class="auth-title">Buat Akun Baru</div>
+        <div class="auth-subtitle">Khusus toko mitra aktif. Masukkan ID Mitra yang sudah terdaftar di IMPORTA.</div>
+
+        <form id="registerForm" novalidate>
+          <div class="mb-3">
+            <label class="form-label-sm" for="regMitraId">ID Mitra</label>
+            <input type="text" class="form-control-auth" id="regMitraId" placeholder="Contoh: MITRA-001" autocomplete="off">
+            <div class="error-text" id="regMitraIdError">ID Mitra wajib diisi dan harus sudah terdaftar</div>
+            <div class="tiny mt-1" id="regMitraIdLookupMsg"></div>
+          </div>
+
+          <div class="mb-3">
+            <label class="form-label-sm" for="regOwner">Nama Pemilik</label>
+            <input type="text" class="form-control-auth" id="regOwner" placeholder="Nama pemilik toko" autocomplete="name">
+            <div class="error-text" id="regOwnerError">Nama pemilik wajib diisi</div>
+          </div>
+
+          <div class="mb-3">
+            <label class="form-label-sm" for="regName">Nama Toko</label>
+            <input type="text" class="form-control-auth" id="regName" placeholder="Nama toko Anda" autocomplete="organization">
+            <div class="error-text" id="regNameError">Nama toko wajib diisi</div>
+          </div>
+
+          <div class="mb-3">
+            <label class="form-label-sm" for="regEmail">Email</label>
+            <input type="email" class="form-control-auth" id="regEmail" placeholder="contoh@email.com" autocomplete="email">
+            <div class="error-text" id="regEmailError">Email wajib diisi</div>
+          </div>
+
+          <div class="mb-3">
+            <label class="form-label-sm" for="regPhone">No. Handphone</label>
+            <input type="tel" class="form-control-auth" id="regPhone" placeholder="08xxxxxxxxxx" autocomplete="tel">
+            <div class="error-text" id="regPhoneError">No. handphone wajib diisi</div>
+          </div>
+
+          <div class="mb-3">
+            <label class="form-label-sm" for="regPassword">Password</label>
+            <div class="input-group-pass">
+              <input type="password" class="form-control-auth" id="regPassword" placeholder="Buat password" autocomplete="new-password">
+              <button type="button" class="toggle-eye" data-target="regPassword" aria-label="Tampilkan password">
+                <i class="bi bi-eye"></i>
+              </button>
+            </div>
+            <div class="error-text" id="regPasswordError">Password wajib diisi (min. 6 karakter)</div>
+          </div>
+
+          <div class="mb-3">
+            <label class="form-label-sm" for="regPasswordConfirm">Konfirmasi Password</label>
+            <div class="input-group-pass">
+              <input type="password" class="form-control-auth" id="regPasswordConfirm" placeholder="Ulangi password" autocomplete="new-password">
+              <button type="button" class="toggle-eye" data-target="regPasswordConfirm" aria-label="Tampilkan password">
+                <i class="bi bi-eye"></i>
+              </button>
+            </div>
+            <div class="error-text" id="regPasswordConfirmError">Konfirmasi password wajib diisi dan harus sama</div>
+          </div>
+
+          <div class="mb-3 form-check">
+            <input type="checkbox" class="form-check-input" id="regTerms">
+            <label class="form-check-label terms-check" for="regTerms">
+              Saya setuju dengan <a href="terms.html">Syarat &amp; Ketentuan</a> dan <a href="privacy-policy.html">Kebijakan Privasi</a> IMPORTA
+            </label>
+            <div class="error-text" id="regTermsError">Anda harus menyetujui syarat &amp; ketentuan</div>
+          </div>
+
+          <button type="submit" class="btn btn-navy w-100 py-2 fw-semibold">Daftar</button>
+        </form>
+      </div>
+
+      <!-- ===== Panel: Daftar Outlet Baru ===== -->
+      <div id="panelOutlet" class="d-none">
+        <div class="auth-title">Daftar Outlet Baru</div>
+        <div class="auth-subtitle">Daftarkan toko/outlet Anda sebagai mitra resmi IMPORTA untuk menikmati fasilitas kredit dan harga khusus mitra.</div>
+
+        <form id="outletRegisterForm" novalidate>
+          <div class="mb-3">
+            <label class="form-label-sm" for="outletName">Nama Outlet/Toko</label>
+            <input type="text" class="form-control-auth" id="outletName" placeholder="Contoh: Toko Jaya Furnitur">
+            <div class="error-text" id="outletNameError">Nama outlet wajib diisi</div>
+          </div>
+
+          <div class="mb-3">
+            <label class="form-label-sm" for="outletOwner">Nama Pemilik / PIC</label>
+            <input type="text" class="form-control-auth" id="outletOwner" placeholder="Nama pemilik atau penanggung jawab" autocomplete="name">
+            <div class="error-text" id="outletOwnerError">Nama pemilik/PIC wajib diisi</div>
+          </div>
+
+          <div class="mb-3">
+            <label class="form-label-sm" for="outletPhone">No. Handphone</label>
+            <input type="tel" class="form-control-auth" id="outletPhone" placeholder="08xxxxxxxxxx" autocomplete="tel">
+            <div class="error-text" id="outletPhoneError">No. handphone wajib diisi</div>
+          </div>
+
+          <div class="mb-3">
+            <label class="form-label-sm" for="outletEmail">Email</label>
+            <input type="email" class="form-control-auth" id="outletEmail" placeholder="contoh@email.com" autocomplete="email">
+            <div class="error-text" id="outletEmailError">Email wajib diisi</div>
+          </div>
+
+          <div class="mb-3">
+            <label class="form-label-sm" for="outletArea">Area / Cabang Importa</label>
+            <select class="form-control-auth" id="outletArea">
+              <option value="">Pilih area / cabang</option>
+            </select>
+            <div class="error-text" id="outletAreaError">Area / cabang wajib dipilih</div>
+          </div>
+
+          <div class="mb-3">
+            <label class="form-label-sm" for="outletAddress">Alamat Outlet Lengkap</label>
+            <textarea class="form-control-auth" id="outletAddress" rows="3" placeholder="Jl., Kelurahan, Kecamatan, Kota, Provinsi"></textarea>
+            <div class="error-text" id="outletAddressError">Alamat outlet wajib diisi</div>
+          </div>
+
+          <div class="mb-3">
+            <label class="form-label-sm" for="outletMapLink">Link Google Maps Toko</label>
+            <input type="url" class="form-control-auth" id="outletMapLink" placeholder="https://maps.app.goo.gl/...">
+            <div class="error-text" id="outletMapLinkError">Link Google Maps wajib diisi</div>
+          </div>
+
+          <div class="mb-3">
+            <label class="form-label-sm" for="outletJenisNoo">Jenis NOO</label>
+            <select class="form-control-auth" id="outletJenisNoo">
+              <option value="">Pilih jenis NOO</option>
+              <option value="CBD">CBD</option>
+              <option value="TOP 7">TOP 7</option>
+              <option value="TOP 45">TOP 45</option>
+              <option value="TOP 60">TOP 60</option>
+            </select>
+            <div class="error-text" id="outletJenisNooError">Jenis NOO wajib dipilih</div>
+          </div>
+
+          <div class="mb-3">
+            <label class="form-label-sm" for="outletShipping1">Alamat Pengiriman 1 <span class="text-muted">(opsional)</span></label>
+            <textarea class="form-control-auth" id="outletShipping1" rows="2" placeholder="Alamat pengiriman jika berbeda dari alamat outlet"></textarea>
+          </div>
+
+          <div class="mb-3">
+            <label class="form-label-sm" for="outletShipping2">Alamat Pengiriman 2 <span class="text-muted">(opsional)</span></label>
+            <textarea class="form-control-auth" id="outletShipping2" rows="2" placeholder="Alamat pengiriman tambahan (jika ada)"></textarea>
+          </div>
+
+          <div class="mb-3">
+            <label class="form-label-sm d-block">Foto Toko</label>
+            <div class="outlet-photo-grid">
+              <div class="outlet-photo-field">
+                <label class="tiny text-muted" for="outletFotoDepan">Tampak Depan</label>
+                <input type="file" accept="image/*" class="form-control-auth" id="outletFotoDepan" data-photo-field="fotoTampakDepan">
+                <div class="error-text" id="outletFotoDepanError">Foto tampak depan wajib diunggah</div>
+              </div>
+              <div class="outlet-photo-field">
+                <label class="tiny text-muted" for="outletFotoSampingKanan">Tampak Samping Kanan</label>
+                <input type="file" accept="image/*" class="form-control-auth" id="outletFotoSampingKanan" data-photo-field="fotoSampingKanan">
+                <div class="error-text" id="outletFotoSampingKananError">Foto tampak samping kanan wajib diunggah</div>
+              </div>
+              <div class="outlet-photo-field">
+                <label class="tiny text-muted" for="outletFotoSampingKiri">Tampak Samping Kiri</label>
+                <input type="file" accept="image/*" class="form-control-auth" id="outletFotoSampingKiri" data-photo-field="fotoSampingKiri">
+                <div class="error-text" id="outletFotoSampingKiriError">Foto tampak samping kiri wajib diunggah</div>
+              </div>
+              <div class="outlet-photo-field">
+                <label class="tiny text-muted" for="outletFotoDalam1">Tampak Dalam 1</label>
+                <input type="file" accept="image/*" class="form-control-auth" id="outletFotoDalam1" data-photo-field="fotoTampakDalam1">
+                <div class="error-text" id="outletFotoDalam1Error">Foto tampak dalam 1 wajib diunggah</div>
+              </div>
+              <div class="outlet-photo-field">
+                <label class="tiny text-muted" for="outletFotoDalam2">Tampak Dalam 2</label>
+                <input type="file" accept="image/*" class="form-control-auth" id="outletFotoDalam2" data-photo-field="fotoTampakDalam2">
+                <div class="error-text" id="outletFotoDalam2Error">Foto tampak dalam 2 wajib diunggah</div>
+              </div>
+              <div class="outlet-photo-field">
+                <label class="tiny text-muted" for="outletFotoDalam3">Tampak Dalam 3</label>
+                <input type="file" accept="image/*" class="form-control-auth" id="outletFotoDalam3" data-photo-field="fotoTampakDalam3">
+                <div class="error-text" id="outletFotoDalam3Error">Foto tampak dalam 3 wajib diunggah</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="mb-3 form-check">
+            <input type="checkbox" class="form-check-input" id="outletTerms">
+            <label class="form-check-label terms-check" for="outletTerms">
+              Saya setuju dengan <a href="terms.html">Syarat &amp; Ketentuan</a> dan <a href="privacy-policy.html">Kebijakan Privasi</a> IMPORTA sebagai mitra outlet
+            </label>
+            <div class="error-text" id="outletTermsError">Anda harus menyetujui syarat &amp; ketentuan</div>
+          </div>
+
+          <button type="submit" class="btn btn-navy w-100 py-2 fw-semibold">Daftarkan Outlet</button>
+        </form>
+      </div>
+
+      <div class="auth-footer-text">
+        Sudah punya akun? <a href="index.html">Masuk</a>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<script src="js/vendor/bootstrap.bundle.min.js"></script>
+<script src="js/api-client.js?v=20260804-session-fix"></script>
+<script src="js/auth.js?v=20260801-register-flow"></script>
+<script src="js/register-tabs.js?v=20260801-register-flow"></script>
+</body>
+</html>

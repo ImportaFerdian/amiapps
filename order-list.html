@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>IMPORTA - Order List</title>
+<script>
+  if (localStorage.getItem('importa_logged_in') !== 'true') {
+    window.location.href = 'index.html';
+  }
+</script>
+
+<link href="css/vendor/bootstrap.min.css" rel="stylesheet">
+<link href="css/vendor/bootstrap-icons.css" rel="stylesheet">
+<link href="css/style.css" rel="stylesheet">
+</head>
+<body>
+
+<div class="phone-frame">
+  <div class="phone-scroll">
+
+    <!-- ===== Header ===== -->
+    <header class="top-bar px-2 pt-2 pb-2">
+      <div class="d-flex align-items-center gap-2">
+        <a href="home.html" class="detail-back-icon"><i class="bi bi-arrow-left"></i></a>
+        <div class="search-box flex-grow-1 d-flex align-items-center">
+          <i class="bi bi-search text-muted ms-2"></i>
+          <input type="text" class="form-control border-0 shadow-none" id="orderSearchInput" placeholder="Cari pesanan">
+        </div>
+      </div>
+    </header>
+
+    <!-- ===== Tabs: Pesanan Aktif / Riwayat Pesanan ===== -->
+    <div class="order-tabs px-3 pt-2">
+      <div class="tagihan-tab-group">
+        <button type="button" class="tagihan-tab active" data-order-tab="aktif">Pesanan Aktif</button>
+        <button type="button" class="tagihan-tab" data-order-tab="riwayat">Riwayat Pesanan</button>
+      </div>
+    </div>
+
+    <!-- ===== Filters (Pesanan Aktif only) ===== -->
+    <div class="d-flex overflow-auto gap-2 px-2 py-2 order-filter-row" id="orderFilterRow">
+      <select class="filter-chip filter-select" id="orderFilterStatus">
+        <option value="">Semua Status</option>
+      </select>
+      <select class="filter-chip filter-select" id="orderFilterProduk">
+        <option value="">Semua Produk</option>
+      </select>
+      <select class="filter-chip filter-select" id="orderFilterTanggal">
+        <option value="">Semua Tanggal</option>
+        <option value="7">7 Hari Terakhir</option>
+        <option value="30">30 Hari Terakhir</option>
+        <option value="90">3 Bulan Terakhir</option>
+      </select>
+    </div>
+
+    <div class="px-2 pb-4" id="orderListBody">
+      <div id="orderList"></div>
+      <div id="orderEmpty" class="text-center text-muted small py-5 d-none">
+        Belum ada pesanan.<br>
+        <a href="katalog.html" class="link-navy fw-semibold text-decoration-none">Mulai belanja</a>
+      </div>
+    </div>
+
+  </div><!-- /.phone-scroll -->
+
+  <!-- ===== Bottom Nav ===== -->
+  <nav class="bottom-nav d-flex">
+    <a href="home.html" class="nav-item-btn">
+      <i class="bi bi-house"></i>
+      <div class="tiny">BERANDA</div>
+    </a>
+    <a href="order-list.html" class="nav-item-btn active">
+      <i class="bi bi-truck"></i>
+      <div class="tiny">PESANAN</div>
+    </a>
+    <a href="tagihan.html" class="nav-item-btn">
+      <i class="bi bi-credit-card"></i>
+      <div class="tiny">PEMBAYARAN</div>
+    </a>
+    <a href="profile.html" class="nav-item-btn">
+      <i class="bi bi-person"></i>
+      <div class="tiny">PROFIL</div>
+    </a>
+  </nav>
+</div>
+
+<script src="js/vendor/bootstrap.bundle.min.js"></script>
+<script src="js/api-client.js?v=20260804-session-fix"></script>
+<script src="js/cart.js?v=20260731-2118"></script>
+<script src="js/order-status.js?v=20260804-order-gateway"></script>
+<script src="js/order-list.js?v=20260804-order-gateway"></script>
+</body>
+</html>

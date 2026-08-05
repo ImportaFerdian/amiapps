@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>IMPORTA - Alamat Saya</title>
+<script>
+  if (localStorage.getItem('importa_logged_in') !== 'true') {
+    window.location.href = 'index.html';
+  }
+</script>
+
+<link href="css/vendor/bootstrap.min.css" rel="stylesheet">
+<link href="css/vendor/bootstrap-icons.css" rel="stylesheet">
+<link href="css/style.css" rel="stylesheet">
+</head>
+<body>
+
+<div class="phone-frame">
+  <div class="phone-scroll">
+
+    <!-- ===== Header ===== -->
+    <header class="page-header">
+      <div class="d-flex align-items-center gap-2">
+        <a href="profile.html" class="detail-back-icon"><i class="bi bi-arrow-left"></i></a>
+        <span class="page-title">Alamat Saya</span>
+      </div>
+      <span></span>
+    </header>
+
+    <div class="px-3 pt-3 pb-4">
+
+      <div class="address-card">
+        <div class="d-flex justify-content-between align-items-start">
+          <div class="d-flex align-items-center gap-2">
+            <i class="bi bi-building address-icon"></i>
+            <span class="address-tag">Kantor</span>
+            <span class="address-tag address-tag-primary">Utama</span>
+          </div>
+          <i class="bi bi-three-dots-vertical text-muted"></i>
+        </div>
+        <div class="address-name mt-2">Budi Santoso <span class="text-muted fw-normal">08123456789</span></div>
+        <div class="address-text">Jl. Sudirman Kav. 45, Gedung Graha Importa Lt. 6, Kelurahan Karet, Kecamatan Setiabudi, Jakarta Selatan, DKI Jakarta 12920</div>
+        <div class="address-actions">
+          <a href="#" class="address-action-link">Ubah</a>
+          <a href="#" class="address-action-link">Hapus</a>
+        </div>
+      </div>
+
+      <div class="address-card">
+        <div class="d-flex justify-content-between align-items-start">
+          <div class="d-flex align-items-center gap-2">
+            <i class="bi bi-house-door address-icon"></i>
+            <span class="address-tag">Rumah</span>
+          </div>
+          <i class="bi bi-three-dots-vertical text-muted"></i>
+        </div>
+        <div class="address-name mt-2">Budi Santoso <span class="text-muted fw-normal">08123456789</span></div>
+        <div class="address-text">Jl. Kemang Raya No. 12, RT 03/RW 05, Kelurahan Bangka, Kecamatan Mampang Prapatan, Jakarta Selatan, DKI Jakarta 12730</div>
+        <div class="address-actions">
+          <a href="#" class="address-action-link">Ubah</a>
+          <a href="#" class="address-action-link">Hapus</a>
+          <a href="#" class="address-action-link">Jadikan Utama</a>
+        </div>
+      </div>
+
+      <button type="button" class="btn btn-outline-navy w-100 mt-2 py-2 fw-semibold">
+        <i class="bi bi-plus-lg"></i> Tambah Alamat Baru
+      </button>
+
+    </div>
+
+  </div><!-- /.phone-scroll -->
+</div>
+
+<script src="js/vendor/bootstrap.bundle.min.js"></script>
+<script src="js/api-client.js?v=20260804-session-fix"></script>
+</body>
+</html>

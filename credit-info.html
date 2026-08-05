@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>IMPORTA - Keterangan Kredit</title>
+<script>
+  if (localStorage.getItem('importa_logged_in') !== 'true') {
+    window.location.href = 'index.html';
+  }
+</script>
+
+<link href="css/vendor/bootstrap.min.css" rel="stylesheet">
+<link href="css/vendor/bootstrap-icons.css" rel="stylesheet">
+<link href="css/style.css" rel="stylesheet">
+</head>
+<body>
+
+<div class="phone-frame">
+  <div class="phone-scroll">
+
+    <!-- ===== Header ===== -->
+    <header class="page-header">
+      <div class="d-flex align-items-center gap-2">
+        <a href="home.html" class="detail-back-icon"><i class="bi bi-arrow-left"></i></a>
+        <span class="page-title">Keterangan Kredit</span>
+      </div>
+      <span></span>
+    </header>
+
+    <div class="px-2 pt-3 pb-4">
+
+      <!-- ===== Summary card ===== -->
+      <div class="credit-summary-card">
+        <div class="credit-stat-row">
+          <span class="credit-stat-label">Limit Kredit</span>
+          <span class="credit-stat-value" id="creditLimitValue">Rp0</span>
+        </div>
+        <div class="credit-stat-row">
+          <span class="credit-stat-label">Kredit Terpakai</span>
+          <span class="credit-stat-value credit-value-used" id="creditUsedValue">Rp0</span>
+        </div>
+
+        <div class="credit-progress-track">
+          <div class="credit-progress-fill" id="creditProgressFill" style="width: 0%;"></div>
+        </div>
+        <div class="tiny text-muted mt-1" id="creditProgressLabel">0% dari limit kredit terpakai</div>
+
+        <hr class="credit-divider">
+
+        <div class="credit-stat-row">
+          <span class="credit-stat-label fw-bold">Sisa Kredit</span>
+          <span class="credit-stat-value credit-value-remaining" id="creditRemainingValue">Rp0</span>
+        </div>
+      </div>
+
+      <!-- ===== Explanation ===== -->
+      <h6 class="fw-bold mt-4 mb-2">Tentang Sisa Kredit</h6>
+      <p class="credit-desc">
+        Sisa Kredit adalah saldo pembelian yang masih dapat Anda gunakan untuk berbelanja secara kredit di IMPORTA tanpa perlu membayar di muka.
+      </p>
+      <ul class="credit-terms-list">
+        <li>Limit kredit ditinjau ulang setiap periode tagihan berdasarkan riwayat transaksi Anda.</li>
+        <li>Kredit yang terpakai akan tertagih melalui invoice bulanan dan harus dilunasi sebelum tanggal jatuh tempo.</li>
+        <li>Keterlambatan pembayaran dapat memengaruhi limit kredit pada periode berikutnya.</li>
+        <li>Sisa Kredit akan otomatis bertambah kembali setelah tagihan terkait dinyatakan lunas.</li>
+      </ul>
+
+      <a href="tagihan.html" class="btn btn-navy w-100 py-2 fw-semibold mt-3">Lihat Tagihan Saya</a>
+
+    </div>
+
+  </div><!-- /.phone-scroll -->
+</div>
+
+<script src="js/vendor/bootstrap.bundle.min.js"></script>
+<script src="js/api-client.js?v=20260804-session-fix"></script>
+<script src="js/credit-info.js?v=20260804-gateway-data"></script>
+</body>
+</html>

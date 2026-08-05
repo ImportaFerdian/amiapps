@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>IMPORTA - Voucher Saya</title>
+<script>
+  if (localStorage.getItem('importa_logged_in') !== 'true') {
+    window.location.href = 'index.html';
+  }
+</script>
+
+<link href="css/vendor/bootstrap.min.css" rel="stylesheet">
+<link href="css/vendor/bootstrap-icons.css" rel="stylesheet">
+<link href="css/style.css" rel="stylesheet">
+</head>
+<body>
+
+<div class="phone-frame">
+  <div class="phone-scroll">
+
+    <!-- ===== Header ===== -->
+    <header class="page-header">
+      <div class="d-flex align-items-center gap-2">
+        <a href="profile.html" class="detail-back-icon"><i class="bi bi-arrow-left"></i></a>
+        <span class="page-title">Voucher Saya</span>
+      </div>
+      <span></span>
+    </header>
+
+    <!-- ===== Tabs ===== -->
+    <div class="tagihan-tabs px-3 pt-3">
+      <div class="tagihan-tab-group">
+        <button type="button" class="tagihan-tab active" data-voucher-filter="active">Aktif</button>
+        <button type="button" class="tagihan-tab" data-voucher-filter="used">Terpakai</button>
+        <button type="button" class="tagihan-tab" data-voucher-filter="expired">Kedaluwarsa</button>
+      </div>
+    </div>
+
+    <div class="px-3 pb-4">
+
+      <div class="voucher-card" data-voucher-status="active">
+        <div class="voucher-left">
+          <i class="bi bi-tag-fill"></i>
+          <div class="voucher-discount">30%</div>
+          <div class="tiny">Maks Rp100rb</div>
+        </div>
+        <div class="voucher-divider"></div>
+        <div class="voucher-right">
+          <div class="voucher-title">Diskon Belanja Furnitur</div>
+          <div class="tiny text-muted">Min. belanja Rp500.000</div>
+          <div class="tiny text-muted">Berlaku hingga 31 Agustus 2026</div>
+          <button type="button" class="btn-voucher-use">Pakai Sekarang</button>
+        </div>
+      </div>
+
+      <div class="voucher-card" data-voucher-status="active">
+        <div class="voucher-left">
+          <i class="bi bi-truck"></i>
+          <div class="voucher-discount">Gratis</div>
+          <div class="tiny">Ongkir</div>
+        </div>
+        <div class="voucher-divider"></div>
+        <div class="voucher-right">
+          <div class="voucher-title">Gratis Ongkir Se-Jabodetabek</div>
+          <div class="tiny text-muted">Min. belanja Rp250.000</div>
+          <div class="tiny text-muted">Berlaku hingga 15 Agustus 2026</div>
+          <button type="button" class="btn-voucher-use">Pakai Sekarang</button>
+        </div>
+      </div>
+
+      <div class="voucher-card voucher-card-inactive" data-voucher-status="used">
+        <div class="voucher-left">
+          <i class="bi bi-tag-fill"></i>
+          <div class="voucher-discount">15%</div>
+          <div class="tiny">Maks Rp50rb</div>
+        </div>
+        <div class="voucher-divider"></div>
+        <div class="voucher-right">
+          <div class="voucher-title">Cashback Member</div>
+          <div class="tiny text-muted">Min. belanja Rp300.000</div>
+          <div class="voucher-status-note">Terpakai pada 28 Nov 2025</div>
+        </div>
+      </div>
+
+      <div class="voucher-card voucher-card-inactive" data-voucher-status="used">
+        <div class="voucher-left">
+          <i class="bi bi-gift-fill"></i>
+          <div class="voucher-discount">20%</div>
+          <div class="tiny">Maks Rp75rb</div>
+        </div>
+        <div class="voucher-divider"></div>
+        <div class="voucher-right">
+          <div class="voucher-title">Diskon Kategori Dekorasi</div>
+          <div class="tiny text-muted">Min. belanja Rp150.000</div>
+          <div class="voucher-status-note">Terpakai pada 12 Mei 2026</div>
+        </div>
+      </div>
+
+      <div class="voucher-card voucher-card-inactive" data-voucher-status="expired">
+        <div class="voucher-left">
+          <i class="bi bi-tag-fill"></i>
+          <div class="voucher-discount">10%</div>
+          <div class="tiny">Maks Rp30rb</div>
+        </div>
+        <div class="voucher-divider"></div>
+        <div class="voucher-right">
+          <div class="voucher-title">Diskon Member Baru</div>
+          <div class="tiny text-muted">Min. belanja Rp100.000</div>
+          <div class="voucher-status-note voucher-status-expired">Kedaluwarsa 30 Juni 2026</div>
+        </div>
+      </div>
+
+      <div id="voucherEmpty" class="text-center text-muted small py-4 d-none">Belum ada voucher pada kategori ini.</div>
+
+    </div>
+
+  </div><!-- /.phone-scroll -->
+</div>
+
+<script src="js/vendor/bootstrap.bundle.min.js"></script>
+<script src="js/api-client.js?v=20260804-session-fix"></script>
+<script src="js/vouchers.js?v=20260731-2118"></script>
+</body>
+</html>

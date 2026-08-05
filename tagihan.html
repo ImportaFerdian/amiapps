@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>IMPORTA - Tagihan</title>
+<script>
+  if (localStorage.getItem('importa_logged_in') !== 'true') {
+    window.location.href = 'index.html';
+  }
+</script>
+
+<link href="css/vendor/bootstrap.min.css" rel="stylesheet">
+<link href="css/vendor/bootstrap-icons.css" rel="stylesheet">
+<link href="css/style.css" rel="stylesheet">
+</head>
+<body>
+
+<div class="phone-frame">
+  <div class="phone-scroll">
+
+    <!-- ===== Hero ===== -->
+    <div class="tagihan-hero">
+      <a href="home.html" class="tagihan-back"><i class="bi bi-arrow-left"></i></a>
+      <div class="tagihan-hero-label">Total Tagihan Yang Harus di Bayarkan</div>
+      <div class="tagihan-hero-amount">Rp246.885.790,98</div>
+    </div>
+
+    <!-- ===== Tabs ===== -->
+    <div class="tagihan-tabs px-3">
+      <div class="tagihan-tab-group">
+        <button type="button" class="tagihan-tab active" data-tab="belum">Tagihan Invoice</button>
+        <button type="button" class="tagihan-tab" data-tab="lunas">Invoice Lunas</button>
+      </div>
+    </div>
+
+    <!-- ===== Panel: Belum Lunas ===== -->
+    <div class="tagihan-panel" id="panelBelum">
+      <div class="tagihan-notice">
+        <i class="bi bi-megaphone-fill"></i>
+        <span>Invoice teratas merupakan invoice yang mendekati jatuh tempo</span>
+      </div>
+      <div class="px-3 pb-4">
+
+        <div class="tagihan-card">
+          <div class="tagihan-card-header">PSI101-202511-1047</div>
+          <div class="tagihan-card-body">
+            <div class="row g-2">
+              <div class="col-6">
+                <div class="tagihan-label">Tanggal Invoice</div>
+                <div class="tagihan-value">28-11-2025</div>
+              </div>
+              <div class="col-6">
+                <div class="tagihan-label">Tanggal Jatuh Tempo</div>
+                <div class="tagihan-value">12-01-2026</div>
+              </div>
+            </div>
+            <div class="d-flex align-items-end justify-content-between mt-3">
+              <div>
+                <div class="tagihan-label">Nominal Tagihan</div>
+                <div class="tagihan-nominal">Rp5.188.800,00 <span class="status-unpaid">(Belum Lunas)</span></div>
+              </div>
+              <button type="button" class="btn-tagihan-detail">Detail</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="tagihan-card">
+          <div class="tagihan-card-header">PSI101-202511-1034</div>
+          <div class="tagihan-card-body">
+            <div class="row g-2">
+              <div class="col-6">
+                <div class="tagihan-label">Tanggal Invoice</div>
+                <div class="tagihan-value">28-11-2025</div>
+              </div>
+              <div class="col-6">
+                <div class="tagihan-label">Tanggal Jatuh Tempo</div>
+                <div class="tagihan-value">12-01-2026</div>
+              </div>
+            </div>
+            <div class="d-flex align-items-end justify-content-between mt-3">
+              <div>
+                <div class="tagihan-label">Nominal Tagihan</div>
+                <div class="tagihan-nominal">Rp1.876.800,00 <span class="status-unpaid">(Belum Lunas)</span></div>
+              </div>
+              <button type="button" class="btn-tagihan-detail">Detail</button>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- ===== Panel: Lunas ===== -->
+    <div class="tagihan-panel d-none" id="panelLunas">
+      <div class="tagihan-notice">
+        <i class="bi bi-megaphone-fill"></i>
+        <span>Data yang tersedia pada invoice lunas hanya data invoice 3 bulan terakhir</span>
+      </div>
+      <div class="px-3 pb-4">
+
+        <div class="tagihan-card">
+          <div class="tagihan-card-header">PSI101-202605-0371</div>
+          <div class="tagihan-card-body">
+            <div class="row g-2">
+              <div class="col-6">
+                <div class="tagihan-label">Tanggal Invoice</div>
+                <div class="tagihan-value">15-05-2026</div>
+              </div>
+              <div class="col-6">
+                <div class="tagihan-label">Terbayar Pada</div>
+                <div class="tagihan-value">06-07-2026</div>
+              </div>
+            </div>
+            <div class="d-flex align-items-end justify-content-between mt-3">
+              <div>
+                <div class="tagihan-label">Nominal Tagihan</div>
+                <div class="tagihan-nominal">Rp7.760.550 <span class="status-paid">(Lunas)</span></div>
+              </div>
+              <button type="button" class="btn-tagihan-detail">Detail</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="tagihan-card">
+          <div class="tagihan-card-header">PSI101-202605-0370</div>
+          <div class="tagihan-card-body">
+            <div class="row g-2">
+              <div class="col-6">
+                <div class="tagihan-label">Tanggal Invoice</div>
+                <div class="tagihan-value">15-05-2026</div>
+              </div>
+              <div class="col-6">
+                <div class="tagihan-label">Terbayar Pada</div>
+                <div class="tagihan-value">06-07-2026</div>
+              </div>
+            </div>
+            <div class="d-flex align-items-end justify-content-between mt-3">
+              <div>
+                <div class="tagihan-label">Nominal Tagihan</div>
+                <div class="tagihan-nominal">Rp1.265.000 <span class="status-paid">(Lunas)</span></div>
+              </div>
+              <button type="button" class="btn-tagihan-detail">Detail</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="tagihan-card">
+          <div class="tagihan-card-header">PSI101-202605-0260</div>
+          <div class="tagihan-card-body">
+            <div class="row g-2">
+              <div class="col-6">
+                <div class="tagihan-label">Tanggal Invoice</div>
+                <div class="tagihan-value">12-05-2026</div>
+              </div>
+              <div class="col-6">
+                <div class="tagihan-label">Terbayar Pada</div>
+                <div class="tagihan-value">06-07-2026</div>
+              </div>
+            </div>
+            <div class="d-flex align-items-end justify-content-between mt-3">
+              <div>
+                <div class="tagihan-label">Nominal Tagihan</div>
+                <div class="tagihan-nominal">Rp1.692.000 <span class="status-paid">(Lunas)</span></div>
+              </div>
+              <button type="button" class="btn-tagihan-detail">Detail</button>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+  </div><!-- /.phone-scroll -->
+
+  <!-- ===== Bottom Nav ===== -->
+  <nav class="bottom-nav d-flex">
+    <a href="home.html" class="nav-item-btn">
+      <i class="bi bi-house"></i>
+      <div class="tiny">BERANDA</div>
+    </a>
+    <a href="order-list.html" class="nav-item-btn">
+      <i class="bi bi-truck"></i>
+      <div class="tiny">PESANAN</div>
+    </a>
+    <a href="tagihan.html" class="nav-item-btn active">
+      <i class="bi bi-credit-card"></i>
+      <div class="tiny">PEMBAYARAN</div>
+    </a>
+    <a href="profile.html" class="nav-item-btn">
+      <i class="bi bi-person"></i>
+      <div class="tiny">PROFIL</div>
+    </a>
+  </nav>
+</div>
+
+<script src="js/vendor/bootstrap.bundle.min.js"></script>
+<script src="js/api-client.js?v=20260804-session-fix"></script>
+<script src="js/tagihan.js?v=20260801-api-refresh"></script>
+</body>
+</html>

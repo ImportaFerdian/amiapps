@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>IMPORTA - Detail Pesanan</title>
+<script>
+  if (localStorage.getItem('importa_logged_in') !== 'true') {
+    window.location.href = 'index.html';
+  }
+</script>
+
+<link href="css/vendor/bootstrap.min.css" rel="stylesheet">
+<link href="css/vendor/bootstrap-icons.css" rel="stylesheet">
+<link href="css/style.css" rel="stylesheet">
+</head>
+<body>
+
+<div class="phone-frame">
+  <div class="phone-scroll">
+
+    <!-- ===== Header ===== -->
+    <header class="page-header">
+      <div class="d-flex align-items-center gap-2">
+        <a href="order-list.html" class="detail-back-icon"><i class="bi bi-arrow-left"></i></a>
+        <span class="page-title">Detail Pesanan</span>
+      </div>
+      <span></span>
+    </header>
+
+    <div class="px-3 pt-3 pb-5">
+
+      <!-- ===== Order banner ===== -->
+      <div class="order-detail-banner">
+        <div>
+          <div class="order-detail-banner-title" id="orderDetailTitle">-</div>
+          <div class="order-detail-banner-code" id="orderDetailCode">-</div>
+        </div>
+        <div>
+          <div class="order-detail-banner-label">Tanggal Order</div>
+          <div class="order-detail-banner-date" id="orderDetailDate">-</div>
+        </div>
+      </div>
+
+      <!-- ===== Items + total ===== -->
+      <div class="order-detail-card">
+        <div id="orderDetailItems"></div>
+        <div class="order-detail-total-row">
+          <span>Total Pesanan:</span>
+          <span id="orderDetailTotal">Rp0</span>
+        </div>
+      </div>
+
+      <!-- ===== Status timeline ===== -->
+      <div class="order-detail-card">
+        <div class="order-timeline" id="orderDetailTimeline"></div>
+        <div class="tiny text-muted mt-2">Waktu ditampilkan dalam zona waktu lokal</div>
+        <button type="button" class="btn-order-outline w-100 mt-3 d-none" id="orderDetailMoreBtn">Tampilkan Lebih Banyak</button>
+      </div>
+
+      <div class="tiny text-muted mt-3 mb-1">Info lebih lanjut terkait pengiriman pesanan?</div>
+      <a href="help-center.html" class="order-detail-contact text-decoration-none">
+        <div class="d-flex align-items-center">
+          <span class="icon-circle"><i class="bi bi-headset"></i></span>
+          <span class="fw-semibold" style="font-size:13px;">Hubungi Tim Sales Kami</span>
+        </div>
+        <i class="bi bi-chevron-right"></i>
+      </a>
+
+    </div>
+
+  </div><!-- /.phone-scroll -->
+</div>
+
+<script src="js/vendor/bootstrap.bundle.min.js"></script>
+<script src="js/api-client.js?v=20260804-session-fix"></script>
+<script src="js/order-status.js?v=20260804-order-gateway"></script>
+<script src="js/order-detail.js?v=20260804-order-gateway"></script>
+</body>
+</html>

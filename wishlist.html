@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>IMPORTA - Wishlist Saya</title>
+<script>
+  if (localStorage.getItem('importa_logged_in') !== 'true') {
+    window.location.href = 'index.html';
+  }
+</script>
+
+<link href="css/vendor/bootstrap.min.css" rel="stylesheet">
+<link href="css/vendor/bootstrap-icons.css" rel="stylesheet">
+<link href="css/style.css" rel="stylesheet">
+</head>
+<body>
+
+<div class="phone-frame">
+  <div class="phone-scroll">
+
+    <!-- ===== Header ===== -->
+    <header class="page-header">
+      <div class="d-flex align-items-center gap-2">
+        <a href="profile.html" class="detail-back-icon"><i class="bi bi-arrow-left"></i></a>
+        <span class="page-title">Wishlist Saya</span>
+      </div>
+      <span></span>
+    </header>
+
+    <div class="px-3 pt-3 pb-4">
+      <div class="row g-3" id="wishlistGrid"></div>
+      <div id="wishlistEmpty" class="text-center py-5 d-none">
+        <i class="bi bi-heart wishlist-empty-icon"></i>
+        <div class="fw-semibold text-navy-dark mt-2">Wishlist Anda masih kosong</div>
+        <div class="tiny text-muted mt-1">Simpan produk favorit Anda dengan menekan ikon hati.</div>
+        <a href="katalog.html" class="btn btn-navy mt-3 px-4">Jelajahi Katalog</a>
+      </div>
+    </div>
+
+  </div><!-- /.phone-scroll -->
+</div>
+
+<script src="js/vendor/bootstrap.bundle.min.js"></script>
+<script src="js/api-client.js?v=20260804-session-fix"></script>
+<script src="js/products-data.js?v=20260731-2118"></script>
+<script src="js/wishlist.js?v=20260731-2118"></script>
+</body>
+</html>

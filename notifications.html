@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>IMPORTA - Notifikasi</title>
+<script>
+  if (localStorage.getItem('importa_logged_in') !== 'true') {
+    window.location.href = 'index.html';
+  }
+</script>
+
+<link href="css/vendor/bootstrap.min.css" rel="stylesheet">
+<link href="css/vendor/bootstrap-icons.css" rel="stylesheet">
+<link href="css/style.css" rel="stylesheet">
+</head>
+<body>
+
+<div class="phone-frame">
+  <div class="phone-scroll">
+
+    <!-- ===== Header ===== -->
+    <header class="page-header">
+      <div class="d-flex align-items-center gap-2">
+        <a href="home.html" class="detail-back-icon"><i class="bi bi-arrow-left"></i></a>
+        <span class="page-title">Notifikasi</span>
+      </div>
+      <span></span>
+    </header>
+
+    <!-- ===== Category tabs ===== -->
+    <div class="tagihan-tabs px-3 pt-3">
+      <div class="tagihan-tab-group notif-tab-group">
+        <button type="button" class="tagihan-tab active" data-notif-filter="all">Semua</button>
+        <button type="button" class="tagihan-tab" data-notif-filter="promo">Promo</button>
+        <button type="button" class="tagihan-tab" data-notif-filter="transaksi">Transaksi</button>
+      </div>
+    </div>
+
+    <div class="px-3 pb-4">
+
+      <!-- ===== Promo ===== -->
+      <div class="notif-item" data-notif-type="promo">
+        <div class="notif-icon notif-icon-promo"><i class="bi bi-lightning-charge-fill"></i></div>
+        <div class="notif-body">
+          <div class="notif-title">WOW Diskon Kilat Dimulai!</div>
+          <div class="notif-desc">Nikmati hemat hingga 70% untuk ratusan produk pilihan, hari ini saja.</div>
+          <div class="tiny text-muted mt-1">30 Jul 2026 &middot; 07:00</div>
+        </div>
+      </div>
+
+      <!-- ===== Transaksi ===== -->
+      <div class="notif-item" data-notif-type="transaksi">
+        <div class="notif-icon notif-icon-transaksi"><i class="bi bi-check-circle-fill"></i></div>
+        <div class="notif-body">
+          <div class="notif-title">Pembayaran Berhasil</div>
+          <div class="notif-desc">Pembayaran tagihan invoice PSI101-202605-0371 telah kami terima. Terima kasih!</div>
+          <div class="tiny text-muted mt-1">6 Jul 2026 &middot; 09:10</div>
+        </div>
+      </div>
+
+      <!-- ===== Transaksi ===== -->
+      <div class="notif-item" data-notif-type="transaksi">
+        <div class="notif-icon notif-icon-transaksi"><i class="bi bi-box-seam-fill"></i></div>
+        <div class="notif-body">
+          <div class="notif-title">Pesanan Dikonfirmasi</div>
+          <div class="notif-desc">Pesanan Anda (4 produk) berhasil dikonfirmasi dan sedang diproses ke tahap pengiriman.</div>
+          <div class="tiny text-muted mt-1">15 Jul 2026 &middot; 16:40</div>
+        </div>
+      </div>
+
+      <!-- ===== Promo ===== -->
+      <div class="notif-item" data-notif-type="promo">
+        <div class="notif-icon notif-icon-promo"><i class="bi bi-gift-fill"></i></div>
+        <div class="notif-body">
+          <div class="notif-title">Cashback Member hingga 15%</div>
+          <div class="notif-desc">Khusus member IMPORTA, dapatkan cashback untuk setiap transaksi belanja bulan ini.</div>
+          <div class="tiny text-muted mt-1">10 Jul 2026 &middot; 09:00</div>
+        </div>
+      </div>
+
+      <div id="notifEmpty" class="text-center text-muted small py-4 d-none">Tidak ada notifikasi pada kategori ini.</div>
+
+    </div>
+
+  </div><!-- /.phone-scroll -->
+</div>
+
+<script src="js/vendor/bootstrap.bundle.min.js"></script>
+<script src="js/api-client.js?v=20260804-session-fix"></script>
+<script src="js/notifications.js?v=20260801-real-ready"></script>
+</body>
+</html>
